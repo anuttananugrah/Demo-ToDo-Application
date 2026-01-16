@@ -1,0 +1,14 @@
+{% extends 'base.html'%}
+{% block base %}
+<div class="mt-5" style="height: 100vh;">
+    {% if messages %}
+    {% for i in messages %}
+    <div class="alert alert-warning">
+        {{i}}
+    </div>
+    {% endfor %}
+    {% endif %}
+    <h1 class="text-center pt-4 m-5">Welcome to Todo App <span class="text-warning">{{request.user.first_name}}</span>
+    </h1>
+</div>
+{% endblock base %}

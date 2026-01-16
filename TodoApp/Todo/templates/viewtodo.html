@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block base %}
+<div class="d-flex container-fluid justify-content-start align-items-top" style="
+ height: 100vh;">
+    <div class="w-100 border boerder-2 shadow text-cenet p-2 m-2">
+        <h1 class="text-center m-3 pt-5">Todo List</h1>
+        <form action="" method="post">
+            <table class="table table-bordered table-secondary table-striped">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Last Date</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for i in data%}
+                    <tr>
+                        <td>{{i.id}}</td>
+                        <td>{{i.title}}</td>
+                        <td>{{i.description}}</td>
+                        <td>{{i.final_date}}</td>
+                        <td>
+                            {% if i.status == 'Incomplete' %}
+                            <a href="{% url 'cmpltsts' i.id 'Completed' %}" class="btn btn-success"> Completed</a><br>
+                            <a href="{% url 'cmpltsts' i.id 'Cancelled' %}" class="btn btn-danger"> Cancelled</a>
+                            {%else%}
+                            {% if i.status == 'Completed' %}
+                            <h6 class="text-success">{{i.status}}</h6>
+                            {% endif %}
+                            {% if i.status == 'Cancelled' %}
+                            <h6 class="text-danger">{{i.status}}</h6>
+                            {% endif %}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'edittodo' i.id %}" class="btn btn-warning m-2">Edit</a>
+                            <a href="{% url 'dlttodo' i.id %}" class="btn btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+
+            </table>
+        </form>
+    </div>
+</div>
+{% endblock base %}

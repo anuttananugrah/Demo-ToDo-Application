@@ -1,0 +1,25 @@
+{%extends 'base.html' %}
+{%block base%}
+<div class="d-flex container-fluid justify-content-start align-items-top" style=" height: 100vh;">
+    <div class="w-50 border boerder-2 shadow text-cenet p-2 m-2">
+        {% if messages %}
+        {% for i in messages %}
+        <div class="alert alert-success">
+            {{i}}
+        </div>
+        {% endfor %}
+        {% endif %}
+        <h1 class="text-center m-5 pt-2">Add Todo</h1>
+        <form action="" method="post">
+            {%csrf_token%}
+            <table class="table">
+                {{form.as_table}}
+            </table>
+            <div class="d-flex justify-content-center">
+                <button class="btn btn-info">Update</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{%endblock base%}
